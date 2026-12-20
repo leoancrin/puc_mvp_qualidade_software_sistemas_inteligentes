@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Predição de Obesidade — MVP</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="container">
+    <h1>Predição de Nível de Obesidade</h1>
+    <p class="subtitulo">Preencha os dados do formulário para que seja feita a predição.</p>
+    <ul class="observacoes">
+      <li>
+        O dataset de treino foi retirado de
+        <a href="https://archive.ics.uci.edu/dataset/544/estimation+of+obesity+levels+based+on+eating+habits+and+physical+condition" target="_blank" rel="noopener noreferrer">link</a>.
+      </li>
+      <li>
+        Os dados do dataset possuem informações de populações do México, Peru e Colômbia, então existirão divergências quando utilizados com dados de outras populações
+      </li>
+      <li>
+        Os nomes entre parênteses (ex.: <code>Age</code>, <code>FCVC</code>, <code>MTRANS</code>) correspondem aos campos originais do dataset.
+      </li>
+    </ul>
+
+    <form id="form-obesidade">
+      <!-- Numéricos contínuos -->
+      <div class="campo">
+        <label for="Age">Idade (Age)</label>
+        <input type="number" id="Age" name="Age" step="any" min="1" value="24" required />
+      </div>
+
+      <div class="campo">
+        <label for="Height">Altura em metros (Height)</label>
+        <input type="number" id="Height" name="Height" step="any" min="0.1" value="1.75" required />
+      </div>
+
+      <div class="campo">
+        <label for="Weight">Peso em kg (Weight)</label>
+        <input type="number" id="Weight" name="Weight" step="any" min="1" value="78" required />
+      </div>
+
+      <!-- Numéricos com rótulos descritivos (value numérico) -->
+      <div class="campo">
+        <label for="FCVC">Consumo de vegetais nas refeições (FCVC)</label>
+        <select id="FCVC" name="FCVC" required>
+          <option value="1">1 — Raramente</option>
+          <option value="2" selected>2 — Às vezes</option>
+          <option value="3">3 — Sempre</option>
+        </select>
+      </div>
+
+      <div class="campo">
+        <label for="NCP">Número de refeições principais por dia (NCP)</label>
+        <select id="NCP" name="NCP" required>
+          <option value="1">1 — 1 refeição</option>
+          <option value="2">2 — 2 refeições</option>
+          <option value="3" selected>3 — 3 refeições</option>
+          <option value="4">4 — 4 ou mais refeições</option>
+        </select>
+      </div>
+
+      <div class="campo">
+        <label for="CH2O">Consumo diário de água (CH2O)</label>
+        <select id="CH2O" name="CH2O" required>
+          <option value="1">1 — Menos de 1 litro por dia</option>
+          <option value="2" selected>2 — Entre 1 e 2 litros por dia</option>
+          <option value="3">3 — Mais de 2 litros por dia</option>
+        </select>
+      </div>
+
+      <div class="campo">
+        <label for="FAF">Frequência de atividade física (FAF)</label>
+        <select id="FAF" name="FAF" required>
+          <option value="0">0 — Nenhuma</option>
+          <option value="1" selected>1 — Pouca (1 a 2 dias/semana)</option>
+          <option value="2">2 — Moderada (2 a 4 dias/semana)</option>
+          <option value="3">3 — Alta (4 a 5+ dias/semana)</option>
+        </select>
+      </div>
+
+      <div class="campo">
+        <label for="TUE">Tempo diário de uso de dispositivos tecnológicos (TUE)</label>
+        <select id="TUE" name="TUE" required>
+          <option value="0">0 — 0 a 2 horas/dia</option>
+          <option value="1" selected>1 — 3 a 5 horas/dia</option>
+          <option value="2">2 — Mais de 5 horas/dia</option>
+        </select>
+      </div>
+
+      <!-- Categóricos -->
+      <div class="campo">
+        <label for="Gender">Gênero (Gender)</label>
+        <select id="Gender" name="Gender" required>
+          <option value="Female">Feminino</option>
+          <option value="Male" selected>Masculino</option>
+        </select>
+      </div>
+
+      <div class="campo">
+        <label for="family_history_with_overweight">Histórico familiar de sobrepeso</label>
+        <select id="family_history_with_overweight" name="family_history_with_overweight" required>
+          <option value="yes" selected>Sim</option>
+          <option value="no">Não</option>
+        </select>
+      </div>
+
+      <div class="campo">
+        <label for="FAVC">Consumo frequente de comida calórica (FAVC)</label>
+        <select id="FAVC" name="FAVC" required>
+          <option value="yes" selected>Sim</option>
+          <option value="no">Não</option>
+        </select>
+      </div>
+
+      <div class="campo">
+        <label for="CAEC">Come entre refeições (CAEC)</label>
+        <select id="CAEC" name="CAEC" required>
+          <option value="no">Não</option>
+          <option value="Sometimes" selected>Às vezes</option>
+          <option value="Frequently">Frequentemente</option>
+          <option value="Always">Sempre</option>
+        </select>
+      </div>
+
+      <div class="campo">
+        <label for="SMOKE">Fuma (SMOKE)</label>
+        <select id="SMOKE" name="SMOKE" required>
+          <option value="no" selected>Não</option>
+          <option value="yes">Sim</option>
+        </select>
+      </div>
+
+      <div class="campo">
+        <label for="SCC">Monitora calorias (SCC)</label>
+        <select id="SCC" name="SCC" required>
+          <option value="no" selected>Não</option>
+          <option value="yes">Sim</option>
+        </select>
+      </div>
+
+      <div class="campo">
+        <label for="CALC">Consumo de álcool (CALC)</label>
+        <select id="CALC" name="CALC" required>
+          <option value="no">Não</option>
+          <option value="Sometimes" selected>Às vezes</option>
+          <option value="Frequently">Frequentemente</option>
+          <option value="Always">Sempre</option>
+        </select>
+      </div>
+
+      <div class="campo">
+        <label for="MTRANS">Meio de transporte (MTRANS)</label>
+        <select id="MTRANS" name="MTRANS" required>
+          <option value="Automobile">Carro</option>
+          <option value="Motorbike">Moto</option>
+          <option value="Bike">Bicicleta</option>
+          <option value="Public_Transportation" selected>Transporte público</option>
+          <option value="Walking">À pé</option>
+        </select>
+      </div>
+
+      <div class="acoes">
+        <button type="submit" id="btn-submit">Calcular Predição</button>
+      </div>
+    </form>
+
+    <section id="resultado" aria-live="polite"></section>
+  </main>
+
+  <!-- Pop-up / Modal de Predição -->
+  <div id="modal-predicao" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-titulo" hidden>
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="modal-titulo">Resultado da Predição</h2>
+        <button type="button" id="btn-fechar-modal" class="modal-fechar" aria-label="Fechar pop-up">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p class="modal-rotulo">Nível estimado pelo modelo:</p>
+        <p id="modal-valor-predicao" class="modal-valor"></p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" id="btn-ok-modal" class="modal-ok">Fechar</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
