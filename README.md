@@ -27,3 +27,7 @@ Para rodar o frontend basta abrir o arquivo index.html. Porém recomendo instala
             <li> Caso a porta da aplicação tenha mudado, altere o <code>const API_URL = "http://127.0.0.1:5000/modelo"</code> no arquivo <strong>script.js</strong> para a porta definida no backend
         </ul>
 </ol>
+
+## Teste automatizados
+
+Para executar os testes automatizados, basta entrar na pasta do backend e executar <code>pytest -v</code>
